@@ -1,14 +1,19 @@
-129778 Laura Santos Filipe
-129774 Teresa Fernandes da Cunha
-129773 Natália Santos Hortense
+# BlackBattleship
 
-Product Backlog — papergames.io
+### Grupo
+* 129778 Laura Santos Filipe
+* 129774 Teresa Fernandes da Cunha
+* 129773 Natália Santos Hortense
 
-Introdução
+---
+
+## Product Backlog — papergames.io
+
+### Introdução
 
 O papergames.io é uma plataforma online que disponibiliza vários jogos de tabuleiro e entretenimento, permitindo aos utilizadores jogar contra amigos, adversários aleatórios ou inteligência artificial. A plataforma disponibiliza funcionalidades de comunicação, gestão de amigos, histórico de partidas, torneios, classificações, loja virtual e subscrições.
 
-Scrum User Stories
+## Scrum User Stories
 
 1. Acesso à plataforma e jogos
 
@@ -103,3 +108,38 @@ Como utilizador, quero poder utilizar as funcionalidades disponíveis na área d
 US22 — Garantir a moderação das mensagens
 
 Como utilizador, quero que mensagens que violem as regras de utilização sejam moderadas, para manter um ambiente de comunicação adequado.
+
+
+
+
+### 1. Acesso à plataforma e jogos
+
+#### US01 — Aceder à plataforma
+* **Descrição:** Como utilizador, quero aceder à plataforma papergames.io através de um navegador, para poder visualizar a página inicial e os jogos disponíveis.
+* **Critérios de Aceitação:**
+    * A página inicial deve carregar sem erros.
+    * O logótipo e menu principal devem estar visíveis.
+    * O banner de consentimento de cookies deve permitir ser aceite ou fechado.
+
+#### US02 — Consultar os jogos disponíveis
+* **Descrição:** Como utilizador, quero visualizar os jogos disponíveis na plataforma, para poder escolher aquele que pretendo jogar.
+* **Critérios de Aceitação:**
+    * A grelha de jogos na página principal deve listar os títulos disponíveis.
+    * O cartão de jogo do *Battleship* deve estar visível e clicável.
+    * O clique no cartão de *Battleship* deve redirecionar para a página do jogo.
+
+#### US03 — Consultar as regras dos jogos
+* **Descrição:** Como jogador, quero consultar as regras e instruções dos jogos, para compreender o seu funcionamento antes de começar a jogar.
+* **Critérios de Aceitação:**
+    * A secção ou botão de regras (*How to play* / *Rules*) deve estar acessível na página do jogo.
+    * O texto explicativo deve apresentar o funcionamento da grelha, colocação de navios e disparos.
+
+#### US04 — Jogar como convidado
+* **Descrição:** Como utilizador, quero poder jogar sem criar uma conta, para participar numa partida de forma rápida e simples.
+* **Critérios de Aceitação:**
+    * Deve ser possível selecionar a opção de jogar contra robot sem iniciar sessão.
+    * O sistema deve aceitar um *nickname* temporário de convidado.
+    * Ao confirmar, o tabuleiro de jogo deve ser carregado com sucesso.
+
+### 2. Jogo Battleship (Batalha Naval)
+... (restantes User Stories do jogo)
