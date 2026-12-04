@@ -17,100 +17,65 @@ O papergames.io é uma plataforma online que disponibiliza vários jogos de tabu
 
 1. Acesso à plataforma e jogos
 
-US01 — Aceder à plataforma
+US01 — Como utilizador, quero aceder à plataforma papergames.io através de um navegador, para poder utilizar os serviços e jogos disponíveis.
+US02 — Como utilizador, quero visualizar os jogos disponíveis na plataforma, para poder escolher aquele que pretendo jogar.
+US03 — Como jogador, quero consultar as regras e instruções dos jogos, para compreender o seu funcionamento antes de começar a jogar.
+US04 — Como utilizador, quero poder jogar sem criar uma conta, para participar numa partida de forma rápida e simples.
+US03 — Como jogador, quero escolher entre jogar com um amigo, contra um robot ou contra um adversário aleatório, para selecionar a modalidade que pretendo.
+US04 — Como jogador, quero criar uma partida privada e obter um link de convite, para poder partilhá-lo com outra pessoa.
+US05 — Como jogador convidado, quero entrar numa partida através de um link recebido, para jogar com a pessoa que me convidou.
+US06 — Como jogador, quero receber uma indicação quando o adversário entra na sala, para saber quando a partida pode começar.
 
-Como utilizador, quero aceder à plataforma papergames.io através de um navegador, para poder utilizar os serviços e jogos disponíveis.
+— PREPARAÇÃO DO TABULEIRO E FROTA
 
-US02 — Consultar os jogos disponíveis
+US07 — Como jogador, quero visualizar o meu tabuleiro de 10 × 10 posições, para acompanhar a localização da minha frota.
+US08 — Como jogador, quero que a minha frota seja posicionada automaticamente no início da partida, para começar a jogar sem ter de colocar manualmente os navios.
+US09 — Como jogador, quero visualizar os cinco navios que constituem a minha frota, para conhecer a sua composição e acompanhar o seu estado.
+US10 — Como jogador, quero visualizar o tabuleiro do adversário sem conhecer antecipadamente a localização dos seus navios, para manter o elemento de estratégia e surpresa.
+US11 — Como jogador, quero distinguir visualmente o meu tabuleiro do tabuleiro adversário, para identificar facilmente onde posso disparar e onde se encontra a minha frota.
 
-Como utilizador, quero visualizar os jogos disponíveis na plataforma, para poder escolher aquele que pretendo jogar.
+— MECÂNICA DE JOGO E DISPAROS
 
-US03 — Consultar as regras dos jogos
+US12 — Como jogador, quero selecionar uma posição no tabuleiro adversário e disparar um míssil simples, para tentar atingir um navio inimigo.
+US13 — Como jogador, quero saber se o meu disparo atingiu um navio ou falhou, através de indicadores visuais, para acompanhar o resultado de cada jogada.
+US14 — Como jogador, quero visualizar as posições anteriormente atingidas ou falhadas, para evitar repetir disparos nas mesmas posições.
+US15 — Como jogador, quero que a vez de jogar seja alternada entre os dois participantes, para garantir o funcionamento por turnos.
+US16 — Como jogador, quero voltar a disparar quando atinjo um navio adversário, para beneficiar da regra de disparos adicionais após um acerto.
+US17 — Como jogador, quero receber uma indicação quando um navio adversário é afundado, para conhecer a evolução da batalha.
+US18 — Como jogador, quero acompanhar o estado da minha frota durante a partida, para saber quais os navios que ainda permanecem em jogo.
+US19 — Como jogador, quero que a partida termine automaticamente quando todos os navios de um jogador forem afundados, para determinar o vencedor.
 
-Como jogador, quero consultar as regras e instruções dos jogos, para compreender o seu funcionamento antes de começar a jogar.
+— ARMAS ESPECIAIS E OFERTAS
 
-US04 — Jogar como convidado
+US20 — Como jogador, quero começar a partida com dois mísseis grandes, para ter acesso a uma arma com maior área de impacto.
+US21 — Como jogador, quero utilizar um míssil grande que atinge cinco posições em forma de cruz, para aumentar as minhas hipóteses de atingir navios.
+US22 — Como jogador, quero receber ofertas (gifts) durante a partida, para ter a possibilidade de obter armas adicionais.
+US23 — Como jogador, quero recolher uma oferta através de um disparo na posição onde esta aparece, para desbloquear uma arma especial.
+US24 — Como jogador, quero utilizar a arma Missile Rain, que permite até sete disparos em posições aleatórias, para atacar várias zonas do tabuleiro.
+US25 — Como jogador, quero utilizar um míssil nuclear que atinge uma área de 13 posições, para provocar danos numa área mais abrangente.
+US26 — Como jogador, quero visualizar as armas disponíveis e a respetiva quantidade, para gerir os recursos durante a batalha.
 
-Como utilizador, quero poder jogar sem criar uma conta, para participar numa partida de forma rápida e simples.
+— MODOS DE JOGO E ADVERSÁRIOS
 
-US05 — Jogar contra um robot
+US27 — Como jogador, quero jogar contra um adversário aleatório através do modo online, para encontrar automaticamente outro participante.
+US28 — Como jogador, quero jogar contra um robot, para poder realizar partidas mesmo quando não existem outros jogadores disponíveis.
+US29 — Como jogador, quero criar uma partida privada com um amigo, para jogar exclusivamente com alguém que convidei.
+US30 — Como jogador, quero participar num torneio diário, para competir com outros jogadores e tentar alcançar uma boa classificação.
+US31 — Como organizador, quero criar um torneio privado e partilhar o respetivo link, para organizar competições com um grupo de amigos.
 
-Como jogador, quero jogar contra um adversário controlado pela inteligência artificial, para poder praticar sem precisar de outro jogador.
+— RESULTADOS, CLASSIFICAÇÃO E COMPETIÇÃO
 
-US06 — Jogar contra um adversário aleatório
+US32 — Como jogador, quero visualizar uma mensagem de vitória ou derrota no final da partida, para conhecer o resultado.
+US33 — Como jogador, quero visualizar a classificação diária, para conhecer a minha posição relativamente aos outros participantes.
+US34 — Como jogador, quero consultar a classificação geral dos últimos 30 dias, para acompanhar o meu desempenho competitivo.
+US35 — Como jogador, quero visualizar informações sobre o meu desempenho nas competições, para acompanhar a minha evolução.
 
-Como jogador, quero ser emparelhado automaticamente com outro utilizador disponível, para participar numa partida online.
+— INTERFACE E EXPERIÊNCIA DE UTILIZAÇÃO
 
-US07 — Jogar com um amigo através de um convite
-
-Como jogador, quero criar uma partida e partilhar um link único, para convidar outra pessoa a jogar comigo.
-
-2. Jogo Battleship (Batalha Naval)
-
-US08 — Iniciar uma partida de Batalha Naval
-
-Como jogador, quero iniciar uma partida de Batalha Naval contra um amigo, um robot ou um adversário aleatório, para participar num jogo.
-
-US09 — Visualizar o tabuleiro de jogo
-
-Como jogador, quero visualizar o meu tabuleiro e o tabuleiro do adversário, para acompanhar o desenvolvimento da partida.
-
-US10 — Posicionar os navios
-
-Como jogador, quero ter uma frota de cinco navios distribuída pelo meu tabuleiro, para poder participar na batalha naval.
-
-US11 — Efetuar disparos
-
-Como jogador, quero selecionar uma posição no tabuleiro adversário e efetuar um disparo, para tentar atingir os navios inimigos.
-
-US12 — Identificar disparos acertados e falhados
-
-Como jogador, quero visualizar os resultados dos disparos, distinguindo os acertos dos disparos na água, para acompanhar o progresso da partida.
-
-US13 — Utilizar armas especiais
-
-Como jogador, quero utilizar diferentes tipos de mísseis, incluindo mísseis grandes, chuva de mísseis e mísseis nucleares, para atingir diferentes posições do tabuleiro adversário.
-
-US14 — Recolher presentes durante a partida
-
-Como jogador, quero recolher presentes que aparecem no tabuleiro através dos meus disparos, para obter armas adicionais.
-
-US15 — Identificar o vencedor da partida
-
-Como jogador, quero receber uma indicação do resultado final, para saber se consegui afundar toda a frota adversária.
-
-3. Comunicação e amigos
-
-US16 — Aceder à área de conversação
-
-Como utilizador, quero aceder à área de chat da plataforma, para consultar as funcionalidades de comunicação disponíveis.
-
-US17 — Enviar mensagens no chat
-
-Como utilizador, quero enviar mensagens a outros jogadores, para comunicar com eles durante a utilização da plataforma.
-
-US18 — Receber mensagens
-
-Como utilizador, quero receber mensagens de outros jogadores, para acompanhar as conversas iniciadas comigo.
-
-US19 — Utilizar emojis durante as conversas
-
-Como jogador, quero utilizar emojis nas minhas interações, para expressar reações durante as partidas e conversas.
-
-US20 — Consultar a lista de amigos
-
-Como utilizador, quero consultar a área dos meus amigos, para acompanhar as minhas ligações com outros jogadores.
-
-US21 — Interagir com os amigos
-
-Como utilizador, quero poder utilizar as funcionalidades disponíveis na área de amigos, para manter contacto com outros jogadores da plataforma.
-
-US22 — Garantir a moderação das mensagens
-
-Como utilizador, quero que mensagens que violem as regras de utilização sejam moderadas, para manter um ambiente de comunicação adequado.
-
-
-
+US36 — Como jogador, quero visualizar os resultados dos disparos através de elementos gráficos, para interpretar facilmente o estado do tabuleiro.
+US37 — Como jogador, quero receber indicações visuais sobre o jogador que tem a vez, para saber quando posso efetuar uma jogada.
+US38 — Como jogador, quero utilizar o jogo em dispositivos móveis e computadores, para jogar independentemente do dispositivo utilizado.
+US39 — Como jogador, quero navegar numa interface intuitiva, para compreender rapidamente as funcionalidades disponíveis.
 
 ### 1. Acesso à plataforma e jogos
 
