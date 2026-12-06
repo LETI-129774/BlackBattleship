@@ -24,7 +24,7 @@ Foi implementado o padrão **Page Object Model (POM)** para o cenário de teste 
 
 ```
 src/test/java/iscteiul/ista/blackbattleship/
-├── UserStory1.java              ← Page Object Class
+├── iscteiul.ista.blackbattleship.UserStory1.java              ← Page Object Class
 └── UserStoryTest1.java          ← Page Test Class
 ```
 
@@ -44,7 +44,7 @@ src/test/java/iscteiul/ista/blackbattleship/
                  │ de alto nível
                  │
 ┌────────────────▼────────────────────┐
-│   UserStory1 (Page Object)          │
+│   iscteiul.ista.blackbattleship.UserStory1 (Page Object)          │
 │  - @FindBy annotations              │
 │  - navigateToPeople()               │
 │  - selectJoseReis()                 │
@@ -63,7 +63,7 @@ src/test/java/iscteiul/ista/blackbattleship/
 
 ---
 
-## 📝 Classe 1: UserStory1.java (Page Object Class)
+## 📝 Classe 1: iscteiul.ista.blackbattleship.UserStory1.java (Page Object Class)
 
 ### Localização
 `C:\Java\Idea-workspace\BlackBattleship\src\test\java\iscteiul\ista\blackbattleship\UserStory1.java`
@@ -205,7 +205,7 @@ public void testCompleteUserStoryWorkflow() {
 
 | Benefício | Implementação |
 |-----------|--------------|
-| **Manutenibilidade** | Se um seletor mudar, altera-se apenas em `UserStory1.java` |
+| **Manutenibilidade** | Se um seletor mudar, altera-se apenas em `iscteiul.ista.blackbattleship.UserStory1` |
 | **Reutilização** | Métodos podem ser usados em múltiplos testes |
 | **Legibilidade** | Nomes claros: `navigateToPeople()`, `selectJoseReis()` |
 | **Escalabilidade** | Fácil adicionar novos cenários/testes |
@@ -258,10 +258,10 @@ BlackBattleship/
 ├── src/test/java/iscteiul/ista/blackbattleship/
 │   ├── MainPage.java                  (Existente - JetBrains)
 │   ├── MainPageTest.java              (Existente - JetBrains)
-│   ├── UserStory1.java                (✨ NOVO - POM Class)
-│   ├── UserStory1Test.java            (✨ NOVO - Test Class)
-│   ├── UserStory2.java                (✨ NOVO - POM Class)
-│   └── UserStory2Test.java            (✨ NOVO - Test Class)
+│   ├── iscteiul.ista.blackbattleship.UserStory1.java                (✨ NOVO - POM Class)
+│   ├── iscteiul.ista.blackbattleship.UserStory1Test.java            (✨ NOVO - Test Class)
+│   ├── iscteiul.ista.blackbattleship.UserStory2.java                (✨ NOVO - POM Class)
+│   └── iscteiul.ista.blackbattleship.UserStory2Test.java            (✨ NOVO - Test Class)
 ├── IstarIscte.side                    (Teste Selenium IDE)
 ├── pom.xml                            (Dependências Maven)
 └── ...
@@ -281,7 +281,7 @@ O **Page Object Model** é um padrão de design para automação de testes que:
 
 ### Estrutura POM
 ```
-TestClass                  UserStory1                   WebPage
+TestClass                  iscteiul.ista.blackbattleship.UserStory1                   WebPage
 ├── @Test methods          ├── @FindBy                  ├── HTML Elements
 ├── Assertions             ├── Page methods             └── ...
 └── Page Object ref        └── Utility methods
@@ -291,7 +291,7 @@ TestClass                  UserStory1                   WebPage
 
 ## 📋 Checklist de Conformidade
 
-- ✅ Classe `UserStory1.java` criada com padrão POM
+- ✅ Classe `iscteiul.ista.blackbattleship.UserStory1` criada com padrão POM
 - ✅ Classe `UserStoryTest1.java` criada com testes JUnit
 - ✅ Javadoc completo em ambas as classes
 - ✅ Todos os localizadores CSS/XPath do IstarIscte.side implementados

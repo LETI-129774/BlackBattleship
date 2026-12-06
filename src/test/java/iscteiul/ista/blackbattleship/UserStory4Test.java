@@ -1,9 +1,6 @@
 package iscteiul.ista.blackbattleship;
 
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
@@ -49,7 +46,7 @@ class UserStory4Test {
         guestPlayPage.enterGuestNicknameIfRequired("PlayerGuest123");
 
         // 4. Validar que a partida foi iniciada com acesso ao tabuleiro/sala
-        assertTrue(guestPlayPage.isGameStarted(),
+        Assertions.assertTrue(guestPlayPage.isGameStarted(),
                 "A partida como convidado deve iniciar com acesso ao tabuleiro de jogo.");
     }
 }

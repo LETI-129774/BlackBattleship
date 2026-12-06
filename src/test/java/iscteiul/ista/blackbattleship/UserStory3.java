@@ -1,3 +1,5 @@
+package iscteiul.ista.blackbattleship;
+
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
@@ -33,7 +35,7 @@ public class UserStory3 {
     );
 
     /**
-     * Construtor da classe UserStory3.
+     * Construtor da classe iscteiul.ista.blackbattleship.UserStory3.
      * @param driver Instância ativa do WebDriver.
      */
     public UserStory3(WebDriver driver) {

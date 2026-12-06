@@ -1,9 +1,8 @@
+package iscteiul.ista.blackbattleship;
+
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 import org.openqa.selenium.Dimension;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
@@ -52,23 +51,23 @@ public class UserStory5Test {
      * abre a página Battleship e confirma a presença das três opções de jogo.
      */
     @Test
-    @DisplayName("UserStory5 - apresentar as três opções de jogo")
+    @DisplayName("iscteiul.ista.blackbattleship.UserStory5 - apresentar as três opções de jogo")
     public void deveApresentarAsTresOpcoesDeJogo() {
         // Abrir a página do Battleship.
         paginaBattleship.abrirPaginaBattleship();
 
         // Verificar a opção para jogar com um amigo.
-        assertTrue(
+        Assertions.assertTrue(
                 paginaBattleship.existeOpcaoJogarComAmigo(),
                 "A opção 'Play with a friend' deveria estar presente.");
 
         // Verificar a opção para jogar contra um robot.
-        assertTrue(
+        Assertions.assertTrue(
                 paginaBattleship.existeOpcaoJogarContraRobot(),
                 "A opção 'Play vs robot' deveria estar presente.");
 
         // Verificar a opção para jogar contra um adversário aleatório.
-        assertTrue(
+        Assertions.assertTrue(
                 paginaBattleship.existeOpcaoJogarContraAdversarioAleatorio(),
                 "A opção 'Play online with a random player' deveria estar presente.");
     }

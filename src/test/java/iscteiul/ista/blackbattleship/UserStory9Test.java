@@ -1,27 +1,27 @@
-import static org.junit.jupiter.api.Assertions.assertEquals;
+package iscteiul.ista.blackbattleship;
+
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 
 /**
- * Classe de teste JUnit 5 do cenário <b>UserStoryTest11</b>.
+ * Classe de teste JUnit 5 do cenário <b>UserStoryTest9</b>.
  * <p>
- * Usa apenas os métodos da Page Object {@link UserStory11}; não contém
+ * Usa apenas os métodos da Page Object {@link UserStory9}; não contém
  * localizadores CSS/XPath.
  */
-public class UserStory11Test {
-
-    /** Número total de células ocupadas por navios (5+4+3+3+2). */
-    private static final int EXPECTED_SHIP_CELLS = 17;
+public class UserStory9Test {
 
     /** Driver do browser. */
     private WebDriver driver;
 
     /** Page Object sob teste. */
-    private UserStory11 page;
+    private UserStory9 page;
 
     /**
      * Inicializa o browser e abre a página do Battleship antes de cada teste.
@@ -29,7 +29,7 @@ public class UserStory11Test {
     @BeforeEach
     public void setUp() {
         driver = new ChromeDriver();
-        page = new UserStory11(driver);
+        page = new UserStory9(driver);
         page.open();
     }
 
@@ -44,16 +44,16 @@ public class UserStory11Test {
     }
 
     /**
-     * Inicia um jogo contra o robot e verifica que o tabuleiro tem
-     * exatamente 17 células ocupadas por navios.
+     * Inicia um jogo contra o robot e verifica que o tabuleiro 10x10
+     * (incluindo a primeira célula) está visível.
      */
     @Test
-    public void testShipCellsCount() {
+    public void testBoardVisibleAgainstRobot() {
         page.clickPlayVsRobot();
         page.configureGameAndContinue();
-        page.waitForCell(4, 1);
+        page.waitForGameStart();
 
-        assertEquals(EXPECTED_SHIP_CELLS, page.countShipCells(),
-                "Número de células de navios incorreto");
+        Assertions.assertTrue(page.isBoardPresent(), "O tabuleiro não está visível");
+        Assertions.assertTrue(page.isFirstCellPresent(), "A primeira célula do tabuleiro não existe");
     }
 }

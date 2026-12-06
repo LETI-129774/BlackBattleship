@@ -1,9 +1,6 @@
 package iscteiul.ista.blackbattleship;
 
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
@@ -41,11 +38,11 @@ class UserStory2Test {
         gamesPage.openHomePage();
         gamesPage.acceptCookiesIfPresent();
 
-        assertTrue(gamesPage.areGameCardsVisible(), "A listagem de jogos deve conter opções disponíveis.");
+        Assertions.assertTrue(gamesPage.areGameCardsVisible(), "A listagem de jogos deve conter opções disponíveis.");
 
         gamesPage.selectBattleshipGame();
 
-        assertTrue(gamesPage.getCurrentUrl().contains("battleship"),
+        Assertions.assertTrue(gamesPage.getCurrentUrl().contains("battleship"),
                 "O navegador deve ser redirecionado para a página do jogo Battleship.");
     }
 }

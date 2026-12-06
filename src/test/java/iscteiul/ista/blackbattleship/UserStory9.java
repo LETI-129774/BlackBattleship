@@ -1,3 +1,5 @@
+package iscteiul.ista.blackbattleship;
+
 import java.time.Duration;
 
 import org.openqa.selenium.By;
@@ -10,11 +12,11 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 /**
  * Page Object do fluxo "jogar contra o robot" do Battleship em papergames.io.
  * <p>
- * Corresponde ao cenário <b>UserStoryTest11</b> do ficheiro TestSuite_129774.side:
- * iniciar um jogo contra o robot e contar as células ocupadas por navios.
+ * Corresponde ao cenário <b>UserStoryTest9</b> do ficheiro TestSuite_129774.side:
+ * iniciar um jogo contra o robot e verificar que o tabuleiro 10x10 fica visível.
  * Todos os localizadores CSS/XPath ficam encapsulados nesta classe.
  */
-public class UserStory11 {
+public class UserStory9 {
 
     /** Driver usado para interagir com o browser. */
     private final WebDriver driver;
@@ -26,8 +28,8 @@ public class UserStory11 {
     private static final By PLAY_VS_ROBOT = By.xpath(
             "//*[self::a or self::button][contains(normalize-space(.),'Play vs robot')]");
 
-    /** Seta do dropdown do diálogo de definições. */
-    private static final By SELECT_ARROW = By.cssSelector("mat-select");
+    /** Dropdown "Select a game" do diálogo de definições. */
+    private static final By GAME_SELECT = By.cssSelector("mat-select");
 
     /** Primeira opção do dropdown (os ids do Angular são dinâmicos, por isso usa-se a tag). */
     private static final By FIRST_OPTION = By.cssSelector("mat-option");
@@ -39,15 +41,22 @@ public class UserStory11 {
     /** Dropdown de jogo dentro do diálogo (opcional). */
     private static final By DIALOG_SELECT = By.cssSelector("mat-dialog-container mat-select");
 
-    /** Células ocupadas por navios. */
-    private static final By SHIP_CELLS = By.xpath("//div[contains(@class,'ship-cell')]");
+    /** Indicador do jogador atual (aparece quando o jogo começa). */
+    private static final By CURRENT_PLAYER = By.cssSelector(".current-player");
+
+    /** Tabuleiro de jogo. */
+    private static final By BOARD = By.cssSelector(".grid, .board, table");
+
+    /** Primeira célula (interseção) do tabuleiro. */
+    private static final By FIRST_CELL = By.cssSelector(
+            ".ng-star-inserted:nth-child(1) > .undefined:nth-child(1) > .intersection");
 
     /**
      * Cria o Page Object.
      *
      * @param driver instância do WebDriver já inicializada
      */
-    public UserStory11(WebDriver driver) {
+    public UserStory9(WebDriver driver) {
         this.driver = driver;
     }
 
@@ -68,8 +77,29 @@ public class UserStory11 {
     }
 
     /**
-     * Aceita cookies, preenche o nickname e confirma com "Continue" e, se o
-     * diálogo tiver o dropdown de jogo, escolhe a primeira opção e confirma.
+     * Abre o dropdown de seleção de jogo no diálogo de definições.
+     */
+    public void openGameSelect() {
+        waitUntilClickable(GAME_SELECT).click();
+    }
+
+    /**
+     * Seleciona a primeira opção do dropdown.
+     */
+    public void selectFirstOption() {
+        waitUntilClickable(FIRST_OPTION).click();
+    }
+
+    /**
+     * Confirma as definições carregando em "Continue".
+     */
+    public void clickContinue() {
+        waitUntilClickable(CONTINUE_BUTTON).click();
+    }
+
+    /**
+     * Executa o fluxo completo: cookies, nickname, "Continue" e, se existir,
+     * escolha do jogo.
      */
     public void configureGameAndContinue() {
         acceptCookiesIfPresent();
@@ -80,25 +110,29 @@ public class UserStory11 {
     }
 
     /**
-     * Aguarda (até 10 segundos) que a célula na linha e coluna indicadas
-     * fique visível, o que indica que o tabuleiro foi carregado.
-     *
-     * @param row    índice da linha (a contar de 0)
-     * @param column índice da coluna (a contar de 0)
+     * Aguarda (até 10 segundos) que o indicador de jogador atual fique visível.
      */
-    public void waitForCell(int row, int column) {
-        By cell = By.cssSelector(".cell-" + row + "-" + column);
+    public void waitForGameStart() {
         new WebDriverWait(driver, Duration.ofSeconds(10))
-                .until(ExpectedConditions.visibilityOfElementLocated(cell));
+                .until(ExpectedConditions.visibilityOfElementLocated(CURRENT_PLAYER));
     }
 
     /**
-     * Conta as células do tabuleiro ocupadas por navios.
+     * Indica se o tabuleiro está presente na página.
      *
-     * @return número de células de navios encontradas
+     * @return {@code true} se o tabuleiro existir
      */
-    public int countShipCells() {
-        return driver.findElements(SHIP_CELLS).size();
+    public boolean isBoardPresent() {
+        return !driver.findElements(BOARD).isEmpty();
+    }
+
+    /**
+     * Indica se a primeira célula do tabuleiro está presente.
+     *
+     * @return {@code true} se a célula existir
+     */
+    public boolean isFirstCellPresent() {
+        return !driver.findElements(FIRST_CELL).isEmpty();
     }
 
     /**

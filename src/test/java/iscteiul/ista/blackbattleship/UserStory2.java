@@ -1,3 +1,5 @@
+package iscteiul.ista.blackbattleship;
+
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
@@ -24,7 +26,7 @@ public class UserStory2 {
     private final By gameCards = By.cssSelector("a[href*='/en/']");
 
     /**
-     * Construtor da classe UserStory2.
+     * Construtor da classe iscteiul.ista.blackbattleship.UserStory2.
      * @param driver Instância ativa do WebDriver.
      */
     public UserStory2(WebDriver driver) {

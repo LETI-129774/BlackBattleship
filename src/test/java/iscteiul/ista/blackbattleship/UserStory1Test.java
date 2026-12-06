@@ -1,9 +1,6 @@
 package iscteiul.ista.blackbattleship;
 
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
@@ -47,12 +44,12 @@ public class UserStory1Test {
         homePage.acceptCookiesIfPresent();
 
         // 3. Asserção: validar que a navegação principal está visível
-        assertTrue(homePage.isNavBarDisplayed(), "A barra de navegação deve estar visível após o carregamento.");
+        Assertions.assertTrue(homePage.isNavBarDisplayed(), "A barra de navegação deve estar visível após o carregamento.");
 
         // 4. Asserção: validar que o logótipo/título se encontra disponível
-        assertTrue(homePage.isLogoDisplayed(), "O logótipo ou link da plataforma deve estar visível.");
+        Assertions.assertTrue(homePage.isLogoDisplayed(), "O logótipo ou link da plataforma deve estar visível.");
 
         // 5. Asserção: validar que o título da página foi carregado
-        assertNotNull(homePage.getPageTitle(), "O título da página não deve ser nulo.");
+        Assertions.assertNotNull(homePage.getPageTitle(), "O título da página não deve ser nulo.");
     }
 }

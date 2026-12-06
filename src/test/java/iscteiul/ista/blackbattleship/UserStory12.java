@@ -1,3 +1,5 @@
+package iscteiul.ista.blackbattleship;
+
 import java.time.Duration;
 import java.util.List;
 
@@ -16,17 +18,15 @@ import org.openqa.selenium.support.ui.WebDriverWait;
  * Page Object Class da página do jogo Battleship em
  * <a href="https://papergames.io/en/battleship">papergames.io</a>.
  * <p>
- * Esta classe encapsula todos os localizadores (CSS) e as operações realizadas
- * sobre a página web necessárias ao cenário <b>UserStoryTest10</b> do ficheiro
- * <code>TestSuite_129773.side</code>: abrir a página, iniciar um jogo contra o
- * computador e verificar que o tabuleiro do jogador apresenta células com
- * navios. As asserções (JUnit) ficam na classe de teste
- * {@link UserStory10Test}.
+ * Encapsula os localizadores CSS e as operações sobre a página necessárias ao
+ * cenário <b>UserStoryTest12</b> do ficheiro <code>TestSuite_129773.side</code>:
+ * iniciar um jogo e verificar que o tabuleiro do adversário existe mas não
+ * mostra navios. As asserções (JUnit) ficam em {@link UserStory12Test}.
  * </p>
  *
- * @see UserStory10Test
+ * @see UserStory12Test
  */
-public class UserStory10 {
+public class UserStory12 {
 
     /** URL da página do jogo Battleship. */
     private static final String URL = "https://papergames.io/en/battleship";
@@ -40,14 +40,21 @@ public class UserStory10 {
     /** Altura da janela do browser utilizada no teste. */
     private static final int WINDOW_HEIGHT = 744;
 
-    /** Localizador CSS da zona/botão de entrada com a face frontal ("front"). */
-    private static final By FRONT_BUTTON = By.cssSelector(".position-relative > .front");
+    /** Localizador CSS da área sensível ao toque do botão de jogar. */
+    private static final By PLAY_TOUCH_TARGET =
+            By.cssSelector(".w-100:nth-child(2) > .btn .mat-mdc-button-touch-target");
 
-    /** Localizador CSS do botão (texto) que inicia o jogo (2.º bloco "w-100"). */
+    /** Localizador CSS do texto do botão que inicia o jogo. */
     private static final By PLAY_BUTTON = By.cssSelector(".w-100:nth-child(2) > .btn .flex-grow-1");
 
-    /** Localizador CSS das células do tabuleiro que contêm navios. */
-    private static final By SHIP_CELLS = By.cssSelector(".ship-cell");
+    /** Localizador CSS das células com navios do jogador atual. */
+    private static final By PLAYER_SHIP_CELLS = By.cssSelector(".current-player .ship-cell");
+
+    /** Localizador CSS do tabuleiro do adversário. */
+    private static final By OPPONENT_BOARD = By.cssSelector(".opponent .table-board");
+
+    /** Localizador CSS das células com navios do adversário. */
+    private static final By OPPONENT_SHIP_CELLS = By.cssSelector(".opponent .ship-cell");
 
     /** Tempo máximo de espera (em segundos) por elementos opcionais (cookies, nome). */
     private static final int OPTIONAL_TIMEOUT_SECONDS = 5;
@@ -81,27 +88,25 @@ public class UserStory10 {
     /** Driver do Selenium utilizado para controlar o browser. */
     private final WebDriver driver;
 
-    /** Objeto de espera explícita (WebDriverWait) reutilizado pelos métodos. */
+    /** Objeto de espera explícita reutilizado pelos métodos. */
     private final WebDriverWait wait;
 
-    /** Objeto Actions utilizado para simular movimentos do rato (hover). */
+    /** Objeto Actions utilizado para simular movimentos do rato. */
     private final Actions actions;
 
     /**
      * Construtor da Page Object Class.
      *
-     * @param driver instância do {@link WebDriver} já inicializada; não deve ser
-     *               {@code null}
+     * @param driver instância do {@link WebDriver} já inicializada
      */
-    public UserStory10(WebDriver driver) {
+    public UserStory12(WebDriver driver) {
         this.driver = driver;
         this.wait = new WebDriverWait(driver, Duration.ofSeconds(TIMEOUT_SECONDS));
         this.actions = new Actions(driver);
     }
 
     /**
-     * Abre a página do jogo Battleship e define a dimensão da janela do browser
-     * (1160x744), tal como no cenário original.
+     * Abre a página do jogo e define a dimensão da janela (1160x744).
      */
     public void open() {
         driver.get(URL);
@@ -109,48 +114,72 @@ public class UserStory10 {
     }
 
     /**
-     * Passa o rato por cima e depois retira-o do elemento "front" da página
-     * (equivalente a <code>mouseOver</code> + <code>mouseOut</code> no Selenium
-     * IDE).
+     * Passa o rato por cima e depois retira-o da área sensível ao toque do botão
+     * de jogar (<code>mouseOver</code> + <code>mouseOut</code>).
      */
-    public void hoverFrontButton() {
-        WebElement front = wait.until(ExpectedConditions.visibilityOfElementLocated(FRONT_BUTTON));
-        actions.moveToElement(front).perform();
-        // mouseOut: dispara o evento "mouseout" no elemento, de forma determinística.
-        ((JavascriptExecutor) driver).executeScript(
-                "arguments[0].dispatchEvent(new MouseEvent('mouseout', {bubbles: true}));", front);
+    public void hoverPlayTouchTarget() {
+        mouseOver(PLAY_TOUCH_TARGET);
+        mouseOut(PLAY_TOUCH_TARGET);
     }
 
     /**
-     * Clica no botão que inicia um novo jogo e mantém o rato sobre o mesmo
-     * (equivalente a <code>click</code> + <code>mouseOver</code> no Selenium IDE).
+     * Passa o rato sobre o botão de jogar, clica nele e retira o rato
+     * (<code>mouseOver</code> + <code>click</code> + <code>mouseOut</code>).
      */
     public void clickPlayButton() {
-        WebElement play = wait.until(ExpectedConditions.elementToBeClickable(PLAY_BUTTON));
-        safeClick(play);
-        actions.moveToElement(play).perform();
+        mouseOver(PLAY_BUTTON);
+        safeClick(wait.until(ExpectedConditions.elementToBeClickable(PLAY_BUTTON)));
+        mouseOut(PLAY_BUTTON);
     }
 
     /**
-     * Aguarda (até 10 segundos) que as células com navios fiquem visíveis no
-     * tabuleiro (equivalente a <code>waitForElementVisible</code>).
+     * Aguarda (até 10 segundos) que as células com navios do jogador atual
+     * fiquem visíveis.
      *
-     * @return {@code true} se as células ficaram visíveis dentro do tempo limite;
-     *         {@code false} caso contrário
+     * @return {@code true} se ficaram visíveis dentro do tempo limite
      */
-    public boolean waitForShipCellsVisible() {
-        return waitForAnyDisplayed(SHIP_CELLS);
+    public boolean waitForPlayerShipCellsVisible() {
+        return waitForAnyDisplayed(PLAYER_SHIP_CELLS);
     }
 
     /**
-     * Verifica se existe pelo menos uma célula com navio na página (equivalente a
-     * <code>assertElementPresent</code>).
+     * Verifica se o tabuleiro do adversário está presente na página.
      *
-     * @return {@code true} se existir pelo menos um elemento <code>.ship-cell</code>;
-     *         {@code false} caso contrário
+     * @return {@code true} se existir o elemento <code>.opponent .table-board</code>
      */
-    public boolean isShipCellPresent() {
-        return !driver.findElements(SHIP_CELLS).isEmpty();
+    public boolean isOpponentBoardPresent() {
+        return !driver.findElements(OPPONENT_BOARD).isEmpty();
+    }
+
+    /**
+     * Verifica se há células com navios visíveis no tabuleiro do adversário.
+     *
+     * @return {@code true} se existir pelo menos um <code>.opponent .ship-cell</code>
+     */
+    public boolean isOpponentShipCellPresent() {
+        return !driver.findElements(OPPONENT_SHIP_CELLS).isEmpty();
+    }
+
+    /**
+     * Simula a entrada do rato sobre o elemento localizado.
+     *
+     * @param locator localizador do elemento
+     */
+    private void mouseOver(By locator) {
+        WebElement element = wait.until(ExpectedConditions.presenceOfElementLocated(locator));
+        actions.moveToElement(element).perform();
+    }
+
+    /**
+     * Simula a saída do rato do elemento localizado, disparando o evento
+     * <code>mouseout</code>.
+     *
+     * @param locator localizador do elemento
+     */
+    private void mouseOut(By locator) {
+        WebElement element = driver.findElement(locator);
+        ((JavascriptExecutor) driver).executeScript(
+                "arguments[0].dispatchEvent(new MouseEvent('mouseout', {bubbles: true}));", element);
     }
 
     /**
@@ -222,15 +251,6 @@ public class UserStory10 {
         } catch (org.openqa.selenium.WebDriverException e) {
             ((JavascriptExecutor) driver).executeScript("arguments[0].click();", element);
         }
-    }
-
-    /**
-     * Obtém o número de células com navios atualmente presentes no tabuleiro.
-     *
-     * @return número de elementos <code>.ship-cell</code> encontrados
-     */
-    public int getShipCellsCount() {
-        return driver.findElements(SHIP_CELLS).size();
     }
 
     /**

@@ -1,3 +1,5 @@
+package iscteiul.ista.blackbattleship;
+
 import java.time.Duration;
 import java.util.List;
 
@@ -16,15 +18,15 @@ import org.openqa.selenium.support.ui.WebDriverWait;
  * Page Object Class da página do jogo Battleship em
  * <a href="https://papergames.io/en/battleship">papergames.io</a>.
  * <p>
- * Encapsula os localizadores CSS e as operações sobre a página necessárias ao
- * cenário <b>UserStoryTest12</b> do ficheiro <code>TestSuite_129773.side</code>:
- * iniciar um jogo e verificar que o tabuleiro do adversário existe mas não
- * mostra navios. As asserções (JUnit) ficam em {@link UserStory12Test}.
+ * Encapsula os localizadores CSS/XPath e as operações sobre a página necessárias
+ * ao cenário <b>UserStoryTest22</b> do ficheiro <code>TestSuite_129773.side</code>:
+ * iniciar um jogo e verificar que a arma "míssil" está disponível e com o número
+ * de unidades esperado. As asserções (JUnit) ficam em {@link UserStory22Test}.
  * </p>
  *
- * @see UserStory12Test
+ * @see UserStory22Test
  */
-public class UserStory12 {
+public class UserStory22 {
 
     /** URL da página do jogo Battleship. */
     private static final String URL = "https://papergames.io/en/battleship";
@@ -36,23 +38,24 @@ public class UserStory12 {
     private static final int WINDOW_WIDTH = 1160;
 
     /** Altura da janela do browser utilizada no teste. */
-    private static final int WINDOW_HEIGHT = 744;
+    private static final int WINDOW_HEIGHT = 628;
 
-    /** Localizador CSS da área sensível ao toque do botão de jogar. */
-    private static final By PLAY_TOUCH_TARGET =
-            By.cssSelector(".w-100:nth-child(2) > .btn .mat-mdc-button-touch-target");
+    /** Localizador CSS da face frontal do botão de jogar. */
+    private static final By PLAY_FRONT = By.cssSelector(".w-100:nth-child(2) > .btn > .front");
 
     /** Localizador CSS do texto do botão que inicia o jogo. */
-    private static final By PLAY_BUTTON = By.cssSelector(".w-100:nth-child(2) > .btn .flex-grow-1");
+    private static final By PLAY_LABEL = By.cssSelector(".w-100:nth-child(2) > .btn .flex-grow-1");
 
-    /** Localizador CSS das células com navios do jogador atual. */
-    private static final By PLAYER_SHIP_CELLS = By.cssSelector(".current-player .ship-cell");
+    /** Localizador CSS da imagem da terceira arma da barra de armas. */
+    private static final By THIRD_WEAPON_IMAGE = By.cssSelector(".weapon-button:nth-child(3) > img");
 
-    /** Localizador CSS do tabuleiro do adversário. */
-    private static final By OPPONENT_BOARD = By.cssSelector(".opponent .table-board");
+    /** Localizador CSS da imagem da arma "míssil". */
+    private static final By MISSILE_IMAGE = By.cssSelector(".weapon-button img[alt='missile']");
 
-    /** Localizador CSS das células com navios do adversário. */
-    private static final By OPPONENT_SHIP_CELLS = By.cssSelector(".opponent .ship-cell");
+    /** Localizador XPath do contador (badge) de unidades da arma "míssil". */
+    private static final By MISSILE_BADGE = By.xpath(
+            "//button[contains(@class,'weapon-button')][.//img[@alt='missile']]"
+                    + "//span[contains(@class,'badge')]");
 
     /** Tempo máximo de espera (em segundos) por elementos opcionais (cookies, nome). */
     private static final int OPTIONAL_TIMEOUT_SECONDS = 5;
@@ -89,7 +92,7 @@ public class UserStory12 {
     /** Objeto de espera explícita reutilizado pelos métodos. */
     private final WebDriverWait wait;
 
-    /** Objeto Actions utilizado para simular movimentos do rato. */
+    /** Objeto Actions utilizado para simular ações do rato. */
     private final Actions actions;
 
     /**
@@ -97,14 +100,14 @@ public class UserStory12 {
      *
      * @param driver instância do {@link WebDriver} já inicializada
      */
-    public UserStory12(WebDriver driver) {
+    public UserStory22(WebDriver driver) {
         this.driver = driver;
         this.wait = new WebDriverWait(driver, Duration.ofSeconds(TIMEOUT_SECONDS));
         this.actions = new Actions(driver);
     }
 
     /**
-     * Abre a página do jogo e define a dimensão da janela (1160x744).
+     * Abre a página do jogo e define a dimensão da janela (1160x628).
      */
     public void open() {
         driver.get(URL);
@@ -112,60 +115,71 @@ public class UserStory12 {
     }
 
     /**
-     * Passa o rato por cima e depois retira-o da área sensível ao toque do botão
-     * de jogar (<code>mouseOver</code> + <code>mouseOut</code>).
+     * Passa o rato sobre a face frontal do botão de jogar
+     * (<code>mouseOver</code>).
      */
-    public void hoverPlayTouchTarget() {
-        mouseOver(PLAY_TOUCH_TARGET);
-        mouseOut(PLAY_TOUCH_TARGET);
+    public void hoverPlayButton() {
+        WebElement front = wait.until(ExpectedConditions.visibilityOfElementLocated(PLAY_FRONT));
+        actions.moveToElement(front).perform();
     }
 
     /**
-     * Passa o rato sobre o botão de jogar, clica nele e retira o rato
-     * (<code>mouseOver</code> + <code>click</code> + <code>mouseOut</code>).
+     * Clica no botão de jogar: carrega e liberta o botão do rato sobre o botão
+     * (<code>mouseDown</code> + <code>mouseUp</code>), clica na face frontal
+     * (<code>click</code>) e retira o rato (<code>mouseOut</code>).
      */
     public void clickPlayButton() {
-        mouseOver(PLAY_BUTTON);
-        safeClick(wait.until(ExpectedConditions.elementToBeClickable(PLAY_BUTTON)));
-        mouseOut(PLAY_BUTTON);
+        WebElement front = wait.until(ExpectedConditions.elementToBeClickable(PLAY_FRONT));
+        actions.clickAndHold(front).perform();
+        WebElement label = driver.findElement(PLAY_LABEL);
+        actions.moveToElement(label).release().perform();
+        safeClick(wait.until(ExpectedConditions.elementToBeClickable(PLAY_FRONT)));
+        mouseOut(PLAY_FRONT);
     }
 
     /**
-     * Aguarda (até 10 segundos) que as células com navios do jogador atual
-     * fiquem visíveis.
-     *
-     * @return {@code true} se ficaram visíveis dentro do tempo limite
+     * Desloca a página para o topo (<code>window.scrollTo(0,0)</code>).
      */
-    public boolean waitForPlayerShipCellsVisible() {
-        return waitForAnyDisplayed(PLAYER_SHIP_CELLS);
+    public void scrollToTop() {
+        ((JavascriptExecutor) driver).executeScript("window.scrollTo(0,0)");
     }
 
     /**
-     * Verifica se o tabuleiro do adversário está presente na página.
-     *
-     * @return {@code true} se existir o elemento <code>.opponent .table-board</code>
+     * Passa o rato sobre a terceira arma da barra de armas e retira-o em
+     * seguida (<code>mouseOver</code> + <code>mouseOut</code>).
      */
-    public boolean isOpponentBoardPresent() {
-        return !driver.findElements(OPPONENT_BOARD).isEmpty();
+    public void hoverThirdWeapon() {
+        WebElement weapon = wait.until(ExpectedConditions.visibilityOfElementLocated(THIRD_WEAPON_IMAGE));
+        actions.moveToElement(weapon).perform();
+        mouseOut(THIRD_WEAPON_IMAGE);
     }
 
     /**
-     * Verifica se há células com navios visíveis no tabuleiro do adversário.
+     * Aguarda (até 10 segundos) que a arma "míssil" fique visível.
      *
-     * @return {@code true} se existir pelo menos um <code>.opponent .ship-cell</code>
+     * @return {@code true} se ficou visível dentro do tempo limite
      */
-    public boolean isOpponentShipCellPresent() {
-        return !driver.findElements(OPPONENT_SHIP_CELLS).isEmpty();
+    public boolean waitForMissileVisible() {
+        return waitForAnyDisplayed(MISSILE_IMAGE);
     }
 
     /**
-     * Simula a entrada do rato sobre o elemento localizado.
+     * Verifica se a arma "míssil" está presente na página.
      *
-     * @param locator localizador do elemento
+     * @return {@code true} se existir a imagem da arma "míssil"
      */
-    private void mouseOver(By locator) {
-        WebElement element = wait.until(ExpectedConditions.presenceOfElementLocated(locator));
-        actions.moveToElement(element).perform();
+    public boolean isMissilePresent() {
+        return !driver.findElements(MISSILE_IMAGE).isEmpty();
+    }
+
+    /**
+     * Obtém o texto do contador (badge) da arma "míssil", ou seja, o número de
+     * unidades disponíveis.
+     *
+     * @return texto do contador, sem espaços nas extremidades
+     */
+    public String getMissileBadgeText() {
+        return driver.findElement(MISSILE_BADGE).getText().trim();
     }
 
     /**
@@ -175,9 +189,11 @@ public class UserStory12 {
      * @param locator localizador do elemento
      */
     private void mouseOut(By locator) {
-        WebElement element = driver.findElement(locator);
-        ((JavascriptExecutor) driver).executeScript(
-                "arguments[0].dispatchEvent(new MouseEvent('mouseout', {bubbles: true}));", element);
+        // O elemento pode já ter desaparecido após o clique; nesse caso não há nada a fazer.
+        for (WebElement element : driver.findElements(locator)) {
+            ((JavascriptExecutor) driver).executeScript(
+                    "arguments[0].dispatchEvent(new MouseEvent('mouseout', {bubbles: true}));", element);
+        }
     }
 
     /**

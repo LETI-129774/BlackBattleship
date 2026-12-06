@@ -1,6 +1,9 @@
+package iscteiul.ista.blackbattleship;
+
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.WebDriver;
@@ -54,13 +57,13 @@ public class UserStory30Test {
         page.configureGameAndContinue();
         page.waitForGameStart();
 
-        assertTrue(page.isPlayerNamePresent(PLAYER_NAME), "Nome do jogador não encontrado");
-        assertTrue(page.isAbortButtonPresent(), "Botão 'Abort game' não encontrado");
+        Assertions.assertTrue(page.isPlayerNamePresent(PLAYER_NAME), "Nome do jogador não encontrado");
+        Assertions.assertTrue(page.isAbortButtonPresent(), "Botão 'Abort game' não encontrado");
 
         page.clickCell(3, 3);
         page.waitMillis(3000);
 
-        assertTrue(page.isPlayerNamePresent(PLAYER_NAME),
+        Assertions.assertTrue(page.isPlayerNamePresent(PLAYER_NAME),
                 "Nome do jogador desapareceu após a jogada");
     }
 }

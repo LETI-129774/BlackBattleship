@@ -69,7 +69,7 @@ public class UserStory13Test {
             // Diagnóstico: mostra que passos encontraram elementos e o que está visível na página.
             System.out.println("cookies aceites=" + cookies + ", nome escrito=" + nickname
                     + ", nome confirmado=" + confirmed);
-            System.out.println(page.dumpDebugInfo("UserStory13"));
+            System.out.println(page.dumpDebugInfo("iscteiul.ista.blackbattleship.UserStory13"));
         }
         assertTrue(shipsVisible,
                 "Os navios do jogador deveriam ficar visíveis em 10 segundos "

@@ -1,9 +1,6 @@
 package iscteiul.ista.blackbattleship;
 
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
@@ -47,7 +44,7 @@ class UserStory3Test {
         rulesPage.scrollToRulesSection();
 
         // 3. Validar que a área informativa das regras está visível
-        assertTrue(rulesPage.isRulesHeadingDisplayed(), "A secção de regras do jogo deve estar visível.");
+        Assertions.assertTrue(rulesPage.isRulesHeadingDisplayed(), "A secção de regras do jogo deve estar visível.");
 
         // 4. Validar que o cabeçalho contém texto informativo
         String headingText = rulesPage.getRulesHeadingText();
