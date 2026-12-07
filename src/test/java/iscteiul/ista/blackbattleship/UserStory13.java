@@ -68,7 +68,7 @@ public class UserStory13 {
     private static final By OPPONENT_SHIP_CELLS = By.cssSelector(".opponent .ship-cell");
 
     /** Localizador CSS do jogador atual quando está desativado (sem a vez). */
-    private static final By PLAYER_DISABLED = By.cssSelector(".current-player.disable");
+    private static final By PLAYER_DISABLED = By.cssSelector(".current-player.disable, .opponent.disable");
 
     /** Tempo máximo de espera (em segundos) por elementos opcionais (cookies, nome). */
     private static final int OPTIONAL_TIMEOUT_SECONDS = 5;
