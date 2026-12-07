@@ -17,6 +17,33 @@ O papergames.io é uma plataforma online que disponibiliza vários jogos de tabu
 
 ## 1. Acesso à plataforma e jogos
 
+#### US01 — Aceder à plataforma
+* **Descrição:** Como utilizador, quero aceder à plataforma papergames.io através de um navegador, para poder visualizar a página inicial e os jogos disponíveis.
+* **Critérios de Aceitação:**
+    * A página inicial deve carregar sem erros.
+    * O logótipo e menu principal devem estar visíveis.
+    * O banner de consentimento de cookies deve permitir ser aceite ou fechado.
+
+#### US02 — Consultar os jogos disponíveis
+* **Descrição:** Como utilizador, quero visualizar os jogos disponíveis na plataforma, para poder escolher aquele que pretendo jogar.
+* **Critérios de Aceitação:**
+    * A grelha de jogos na página principal deve listar os títulos disponíveis.
+    * O cartão de jogo do *Battleship* deve estar visível e clicável.
+    * O clique no cartão de *Battleship* deve redirecionar para a página do jogo.
+
+#### US03 — Consultar as regras dos jogos
+* **Descrição:** Como jogador, quero consultar as regras e instruções dos jogos, para compreender o seu funcionamento antes de começar a jogar.
+* **Critérios de Aceitação:**
+    * A secção ou botão de regras (*How to play* / *Rules*) deve estar acessível na página do jogo.
+    * O texto explicativo deve apresentar o funcionamento da grelha, colocação de navios e disparos.
+
+#### US04 — Jogar como convidado
+* **Descrição:** Como utilizador, quero poder jogar sem criar uma conta, para participar numa partida de forma rápida e simples.
+* **Critérios de Aceitação:**
+    * Deve ser possível selecionar a opção de jogar contra robot sem iniciar sessão.
+    * O sistema deve aceitar um *nickname* temporário de convidado.
+    * Ao confirmar, o tabuleiro de jogo deve ser carregado com sucesso.
+
 **US01** — Como utilizador, quero aceder à plataforma papergames.io através de um navegador, para poder utilizar os serviços e jogos disponíveis.
 
 **US02** — Como utilizador, quero visualizar os jogos disponíveis na plataforma, para poder escolher aquele que pretendo jogar.
@@ -110,35 +137,3 @@ O papergames.io é uma plataforma online que disponibiliza vários jogos de tabu
 **US40** — Como jogador, quero utilizar o jogo em dispositivos móveis e computadores, para jogar independentemente do dispositivo utilizado.
 
 **US41** — Como jogador, quero navegar numa interface intuitiva, para compreender rapidamente as funcionalidades disponíveis.
-
-### 1. Acesso à plataforma e jogos
-
-#### US01 — Aceder à plataforma
-* **Descrição:** Como utilizador, quero aceder à plataforma papergames.io através de um navegador, para poder visualizar a página inicial e os jogos disponíveis.
-* **Critérios de Aceitação:**
-    * A página inicial deve carregar sem erros.
-    * O logótipo e menu principal devem estar visíveis.
-    * O banner de consentimento de cookies deve permitir ser aceite ou fechado.
-
-#### US02 — Consultar os jogos disponíveis
-* **Descrição:** Como utilizador, quero visualizar os jogos disponíveis na plataforma, para poder escolher aquele que pretendo jogar.
-* **Critérios de Aceitação:**
-    * A grelha de jogos na página principal deve listar os títulos disponíveis.
-    * O cartão de jogo do *Battleship* deve estar visível e clicável.
-    * O clique no cartão de *Battleship* deve redirecionar para a página do jogo.
-
-#### US03 — Consultar as regras dos jogos
-* **Descrição:** Como jogador, quero consultar as regras e instruções dos jogos, para compreender o seu funcionamento antes de começar a jogar.
-* **Critérios de Aceitação:**
-    * A secção ou botão de regras (*How to play* / *Rules*) deve estar acessível na página do jogo.
-    * O texto explicativo deve apresentar o funcionamento da grelha, colocação de navios e disparos.
-
-#### US04 — Jogar como convidado
-* **Descrição:** Como utilizador, quero poder jogar sem criar uma conta, para participar numa partida de forma rápida e simples.
-* **Critérios de Aceitação:**
-    * Deve ser possível selecionar a opção de jogar contra robot sem iniciar sessão.
-    * O sistema deve aceitar um *nickname* temporário de convidado.
-    * Ao confirmar, o tabuleiro de jogo deve ser carregado com sucesso.
-
-### 2. Jogo Battleship (Batalha Naval)
-... (restantes User Stories do jogo)
