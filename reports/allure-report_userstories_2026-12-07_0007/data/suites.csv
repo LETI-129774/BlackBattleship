@@ -1,0 +1,5 @@
+"DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
+"","9694","US04 (Selenide) - Iniciar jogo contra Robot como convidado","","Mon Dec 07 00:02:28 WET 2026","passed","Mon Dec 07 00:02:38 WET 2026","","TestSuite.SelenideUserStoriesTest129778","TestSuite.SelenideUserStoriesTest129778","testUS04JogarComoConvidado"
+"","9267","US02 (Selenide) - Consultar jogos e navegar para o Battleship","","Mon Dec 07 00:02:14 WET 2026","passed","Mon Dec 07 00:02:23 WET 2026","","TestSuite.SelenideUserStoriesTest129778","TestSuite.SelenideUserStoriesTest129778","testUS02NavegarParaBattleship"
+"","5168","US01 (Selenide) - Validar acesso e elementos da página inicial","","Mon Dec 07 00:02:23 WET 2026","passed","Mon Dec 07 00:02:28 WET 2026","","TestSuite.SelenideUserStoriesTest129778","TestSuite.SelenideUserStoriesTest129778","testUS01AcederPlataforma"
+"","11279","US03 (Selenide) - Consultar regras do Battleship","","Mon Dec 07 00:02:02 WET 2026","passed","Mon Dec 07 00:02:13 WET 2026","","TestSuite.SelenideUserStoriesTest129778","TestSuite.SelenideUserStoriesTest129778","testUS03ConsultarRegras"
