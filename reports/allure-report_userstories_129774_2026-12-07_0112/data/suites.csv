@@ -1,0 +1,5 @@
+"DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
+"","53961","testBoardVisibleAgainstRobot()","","Mon Dec 07 01:05:43 WET 2026","passed","Mon Dec 07 01:06:37 WET 2026","","iscteiul.ista.blackbattleship.UserStory9Test","iscteiul.ista.blackbattleship.UserStory9Test","testBoardVisibleAgainstRobot"
+"","5745","iscteiul.ista.blackbattleship.UserStory5 - apresentar as três opções de jogo","","Mon Dec 07 01:08:23 WET 2026","passed","Mon Dec 07 01:08:28 WET 2026","","iscteiul.ista.blackbattleship.UserStory5Test","iscteiul.ista.blackbattleship.UserStory5Test","deveApresentarAsTresOpcoesDeJogo"
+"","55693","testPlayMoveAgainstRobot()","","Mon Dec 07 01:07:27 WET 2026","passed","Mon Dec 07 01:08:23 WET 2026","","iscteiul.ista.blackbattleship.UserStory30Test","iscteiul.ista.blackbattleship.UserStory30Test","testPlayMoveAgainstRobot"
+"","49839","testShipCellsCount()","","Mon Dec 07 01:06:37 WET 2026","passed","Mon Dec 07 01:07:27 WET 2026","","iscteiul.ista.blackbattleship.UserStory11Test","iscteiul.ista.blackbattleship.UserStory11Test","testShipCellsCount"
